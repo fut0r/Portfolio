@@ -369,3 +369,14 @@ if (notebook && "IntersectionObserver" in window) {
   }, { threshold: 0.45 });
   observer.observe(notebook);
 }
+
+const stampToggle = document.querySelector(".stamp-toggle");
+if (stampToggle) {
+  stampToggle.hidden = false;
+  stampToggle.addEventListener("click", () => {
+    const paused = document.querySelector(".project-seal").classList.toggle("paused");
+    stampToggle.textContent = pageLanguage === "ar"
+      ? (paused ? "استئناف دوران الختم" : "إيقاف دوران الختم")
+      : (paused ? "Resume stamp" : "Pause stamp");
+  });
+}
