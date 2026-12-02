@@ -61,7 +61,7 @@ h2{font-size:clamp(2rem,4vw,4rem);line-height:1.14;letter-spacing:-.045em}
 .hero-actions{grid-column:1/-1}
 .route-mark{width:3.4rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:1.5}
 [dir=rtl] .route-mark{transform:scaleX(-1)}
-@media(prefers-reduced-motion:no-preference){.route-mark path{stroke-dasharray:100;animation:trace 1s ease-out both}@keyframes trace{from{stroke-dashoffset:100}}}
+
 .hero h1:lang(ar){line-height:1.13}
 :lang(ar):is(.hero-note,.article>p){font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
 .hero .eyebrow:lang(ar){letter-spacing:normal}
@@ -113,28 +113,7 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
   @keyframes editorial-underline { from { stroke-dashoffset: 1; } }
 }
 
-.print-signature {
-  display: inline-flex;
-  align-items: center;
-  margin-inline-start: .65rem;
-  vertical-align: middle;
-}
-.print-signature svg {
-  width: auto;
-  height: .85rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linejoin: round;
-}
-.project-seal {
-  display: block;
-  width: 7rem;
-  height: auto;
-  margin-block-start: 1rem;
-  font-size: 18px;
-  font-weight: 700;
-}
-.hero .typed-name { font-weight: 700; }
+.hero .typed-name { font-weight: 800; }
 .typed-name span { position: relative; }
 .typing-caret::after {
   content: "";
@@ -146,7 +125,7 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
   background: currentColor;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-seal { animation: stamp-turn 54s linear infinite; }
+
   .typing-caret::after { animation: key-blink .7s steps(1,end) infinite; }
   @keyframes stamp-turn { to { transform: rotate(1turn); } }
   @keyframes key-blink { 65% { opacity: 0; } }
@@ -159,21 +138,29 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
   transform-origin: left center;
 }
 [dir=rtl] .hero .typed-name { transform-origin: right center; }
-.print-signature svg:nth-child(2) { fill: currentColor; }
-@media (prefers-reduced-motion: no-preference) {
-  .print-signature svg:nth-child(2) {
-    animation: register-turn 8s ease-in-out infinite;
-  }
-  .print-signature svg:not(:nth-child(2)) path {
-    stroke-dasharray: 40;
-    animation: ink-rule 8s ease-in-out infinite;
-  }
-  @keyframes register-turn {
-    0%, 65% { transform: rotate(0); }
-    90%, 100% { transform: rotate(90deg); }
-  }
-  @keyframes ink-rule {
-    0%, 63%, 100% { stroke-dashoffset: 0; }
-    73% { stroke-dashoffset: 24; }
-  }
+
+.route-mark,.journal-flourish {
+  width:clamp(4rem,7vw,6rem); height:2rem;
+  fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round;
+}
+.journal-flourish { width:7rem; margin-inline-start:.65rem; vertical-align:middle; }
+.pen-tip { fill:currentColor; stroke:none; }
+.project-seal { display:block; width:clamp(190px,15vw,216px); height:auto; margin-block-start:1rem; overflow:visible; }
+.project-seal text { font:700 19px Georgia,serif; }
+.stamp-marks { fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
+.stamp-impression { transform-origin:110px 110px; }
+@media(max-width:760px){
+  #projects .section-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:.75rem; }
+  #projects .section-heading h2 { grid-column:1; }
+  .project-seal { grid-column:2; grid-row:1/span 2; width:clamp(110px,30vw,160px); margin:0; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .stamp-impression { animation:stamp-turn 38s linear infinite; }
+  .pen-line { stroke-dasharray:1; animation:ink-pass 5.5s ease-in-out infinite; }
+  .journal-flourish .pen-line { animation-delay:-2s; }
+  .pen-tip { transform-box:fill-box; transform-origin:center; animation:pen-nod 5.5s ease-in-out infinite; }
+  @keyframes ink-pass { 0%,75%,100% {stroke-dashoffset:0} 84% {stroke-dashoffset:.94} }
+  @keyframes pen-nod { 0%,76%,100% {transform:rotate(0)} 87% {transform:rotate(-13deg)} }
+  .key-strike { display:inline-block; animation:key-strike .16s ease-out both; }
+  @keyframes key-strike { from {transform:translateY(.095em) rotate(-2deg)} }
 }

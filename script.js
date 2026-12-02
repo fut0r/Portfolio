@@ -332,7 +332,18 @@ function typeName(heading) {
       return;
     }
     line.classList.add("typing-caret");
-    line.textContent = words[lineIndex].slice(0, ++length);
+    const prefix = words[lineIndex].slice(0, ++length);
+    line.textContent = prefix;
+    if (pageLanguage === "en") {
+      const key = document.createElement("span");
+      key.className = "key-strike";
+      key.textContent = prefix.slice(-1);
+      line.replaceChildren(prefix.slice(0, -1), key);
+      key.addEventListener("animationend", () => key.replaceWith(key.textContent), { once: true });
+    } else {
+      // Move the joined Arabic run as a unit so each new letter shapes correctly.
+      line.animate([{ top: ".055em" }, { top: "0" }], { duration: 110 });
+    }
     if (length === words[lineIndex].length) {
       line.classList.remove("typing-caret");
       lineIndex++;

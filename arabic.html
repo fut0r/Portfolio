@@ -55,10 +55,10 @@
     <link rel="preconnect" href="https://api.github.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Roboto:wght@200;300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Roboto:wght@200;300;400;500;700;800&display=swap"
     />
 
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=8" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -155,7 +155,10 @@
               <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>الإسكندرية، مصر</span>
             </div>
             <p class="hero-note">أكتب برامج للويب ولسطر الأوامر، وأحاول أن يبقى الكود بسيطاً بما يكفي ليفهمه أي شخص يأتي بعدي.</p>
-            <div class="hero-actions"><svg class="route-mark" viewBox="0 0 60 24" aria-hidden="true"><path d="M1 1v11h53m-8-8 8 8-8 8"/></svg>
+            <div class="hero-actions"><svg class="route-mark" viewBox="0 0 100 36" aria-hidden="true">
+                <path class="pen-line" pathLength="1" d="M3 24C13 21 25 10 18 7c-8-3-14 20 4 21 18 1 39-13 68-11"/>
+                <path class="pen-tip" d="m74 8 20 8-17 13 8-12Z"/>
+              </svg>
               <a class="button" href="#projects">مشاريعي <span class="button-arrow" aria-hidden="true">→</span></a>
               <a class="button button--quiet" href="#contact">راسلني</a>
             </div>
@@ -200,10 +203,13 @@
           <div class="section-heading">
             <p class="section-label">المشاريع</p>
             <h2>أشياء صنعتها.</h2>
-              <svg class="project-seal" viewBox="-5 -5 130 130" aria-hidden="true" focusable="false">
-                <defs><path id="stamp-ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
-                <circle cx="60" cy="60" r="37" fill="none" stroke="currentColor" stroke-width=".8"/>
-                <text direction="ltr" lang="en" textLength="280" lengthAdjust="spacing"><textPath href="#stamp-ring">WHAT I'M WORKING ON •</textPath></text>
+              <svg class="project-seal" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+                <g class="stamp-impression">
+                  <defs><path id="stamp-ring" d="M111 23C160 21 198 65 198 111S157 199 108 198 22 160 23 109 62 24 111 23Z"/></defs>
+                  <text lang="en" direction="ltr"><textPath href="#stamp-ring" textLength="545" lengthAdjust="spacingAndGlyphs">WHAT I'VE BEEN WORKING ON • WHAT I'VE BEEN WORKING ON •</textPath></text>
+                  <path class="stamp-marks" d="M43 87c9-29 30-46 57-49m-55 54 5-12m71 103c26-4 49-23 58-44m-42 37 10-5"/>
+                  <path class="pen-tip" d="m97 112 12-4 5-13 2 13 12 4-14 3-4 12-2-12Z"/>
+                </g>
               </svg>
           </div>
           <div class="section-body">
@@ -242,11 +248,11 @@
             </p>
           </div>
         </section>
-      <section class="journal-entry"><p class="section-label">المدونة<span class="print-signature" aria-hidden="true">
-              <svg viewBox="0 0 25 15"><path d="M1 8q7-2 22 0M9 11l13-1"/></svg>
-              <svg viewBox="0 0 15 15"><path d="M7.5 1 9 6l5 1.5L9 9l-1.5 5L6 9 1 7.5 6 6Z"/></svg>
-              <svg viewBox="0 0 25 15"><path d="M2 8q15-2 22 0M3 10l13 1"/></svg>
-            </span></p><h2><a href="blog-ar.html">مرحبًا بكم في مدونتي</a></h2></section></main>
+      <section class="journal-entry"><p class="section-label">المدونة<svg class="journal-flourish" viewBox="0 0 128 30" aria-hidden="true">
+              <path class="pen-line" pathLength="1" d="M3 21c17 3 32-13 46-12 12 1 7 15-3 13-9-2 6-14 20-11l25 5c11 2 16-1 24-7"/>
+              <path class="pen-tip" d="m109 7 14-4-6 13-2-7Z"/>
+              <path class="flourish-hatch" d="m68 19 7-5m1 7 7-5m2 6 6-4"/>
+            </svg></p><h2><a href="blog-ar.html">مرحبًا بكم في مدونتي</a></h2></section></main>
 
       <footer class="footer" id="contact">
         <div class="footer-intro">
@@ -338,6 +344,6 @@
       </footer>
     </div>
 
-    <script src="script.js?v=7" defer></script>
+    <script src="script.js?v=8" defer></script>
   </body>
 </html>
