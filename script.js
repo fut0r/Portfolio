@@ -302,7 +302,7 @@ function syncThemeControls() {
   themeToggle?.setAttribute("title", label);
   document
     .querySelectorAll('meta[name="theme-color"]')
-    .forEach((meta) => meta.setAttribute("content", theme === "dark" ? "#12110f" : "#eeede8"));
+    .forEach((meta) => meta.setAttribute("content", theme === "dark" ? "#111111" : "#F5F5F3"));
 }
 
 themeToggle?.addEventListener("click", () => {
