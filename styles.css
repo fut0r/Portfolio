@@ -181,3 +181,14 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
     100% {transform:translate(35px,-7px)}
   }
 }
+
+.construction-notice {
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.construction-notice img {
+  max-width: 100%;
+  height: auto;
+  margin-top: .75rem;
+}
