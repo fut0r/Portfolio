@@ -311,3 +311,37 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 });
 
 loadRepositories();
+
+// Keep the two original lines and their height throughout the single typing pass.
+function typeName(heading) {
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.matches) return;
+
+  const lines = [...heading.children].filter(element => element.tagName === "SPAN");
+  const words = lines.map(line => line.textContent);
+  let lineIndex = 0;
+  let length = 0;
+  for (const line of lines) line.textContent = "\u200b";
+  function nextCharacter() {
+    const line = lines[lineIndex];
+    if (motion.matches) {
+      lines.forEach((item, i) => {
+        item.textContent = words[i];
+        item.classList.remove("typing-caret");
+      });
+      return;
+    }
+    line.classList.add("typing-caret");
+    line.textContent = words[lineIndex].slice(0, ++length);
+    if (length === words[lineIndex].length) {
+      line.classList.remove("typing-caret");
+      lineIndex++;
+      length = 0;
+    }
+    if (lineIndex < words.length) setTimeout(nextCharacter, length ? 90 : 160);
+  }
+  lines[0].classList.add("typing-caret");
+  setTimeout(nextCharacter, 100);
+}
+const heroName = document.querySelector(".typed-name");
+if (heroName) typeName(heroName);

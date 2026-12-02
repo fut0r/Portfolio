@@ -112,3 +112,40 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
   }
   @keyframes editorial-underline { from { stroke-dashoffset: 1; } }
 }
+
+.print-signature {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: .65rem;
+  vertical-align: middle;
+}
+.print-signature svg {
+  width: auto;
+  height: .85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+.project-seal {
+  display: block;
+  width: 7rem;
+  height: auto;
+  margin-block-start: 1rem;
+  font-size: 10px;
+}
+.typed-name span { position: relative; }
+.typing-caret::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 100%;
+  bottom: .1em;
+  width: .035em;
+  height: .73em;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-seal { animation: stamp-turn 80s linear infinite; }
+  .typing-caret::after { animation: key-blink .7s steps(1,end) infinite; }
+  @keyframes stamp-turn { to { transform: rotate(1turn); } }
+  @keyframes key-blink { 65% { opacity: 0; } }
+}
