@@ -94,3 +94,21 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
  .journal-entry{padding-inline-start:0;border-inline-start:0}
  .footer-grid section+section{margin-top:1.5rem}
 }
+
+.article .editorial-rule {
+  width: 2.75rem;
+  height: .5rem;
+  margin-inline-start: .65rem;
+  vertical-align: middle;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  fill: none;
+}
+[dir=rtl] .editorial-rule { transform: scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-rule path {
+    stroke-dasharray: 1;
+    animation: editorial-underline 1.4s ease-out both;
+  }
+  @keyframes editorial-underline { from { stroke-dashoffset: 1; } }
+}
