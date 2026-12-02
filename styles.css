@@ -131,8 +131,10 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
   width: 7rem;
   height: auto;
   margin-block-start: 1rem;
-  font-size: 10px;
+  font-size: 18px;
+  font-weight: 700;
 }
+.hero .typed-name { font-weight: 700; }
 .typed-name span { position: relative; }
 .typing-caret::after {
   content: "";
@@ -144,8 +146,34 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
   background: currentColor;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-seal { animation: stamp-turn 80s linear infinite; }
+  .project-seal { animation: stamp-turn 54s linear infinite; }
   .typing-caret::after { animation: key-blink .7s steps(1,end) infinite; }
   @keyframes stamp-turn { to { transform: rotate(1turn); } }
   @keyframes key-blink { 65% { opacity: 0; } }
+}
+
+
+/* Enlarge the ink inside the existing two-line heading. */
+.hero .typed-name {
+  transform: scale(1.055);
+  transform-origin: left center;
+}
+[dir=rtl] .hero .typed-name { transform-origin: right center; }
+.print-signature svg:nth-child(2) { fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .print-signature svg:nth-child(2) {
+    animation: register-turn 8s ease-in-out infinite;
+  }
+  .print-signature svg:not(:nth-child(2)) path {
+    stroke-dasharray: 40;
+    animation: ink-rule 8s ease-in-out infinite;
+  }
+  @keyframes register-turn {
+    0%, 65% { transform: rotate(0); }
+    90%, 100% { transform: rotate(90deg); }
+  }
+  @keyframes ink-rule {
+    0%, 63%, 100% { stroke-dashoffset: 0; }
+    73% { stroke-dashoffset: 24; }
+  }
 }

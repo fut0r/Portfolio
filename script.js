@@ -338,7 +338,7 @@ function typeName(heading) {
       lineIndex++;
       length = 0;
     }
-    if (lineIndex < words.length) setTimeout(nextCharacter, length ? 90 : 160);
+    if (lineIndex < words.length) setTimeout(nextCharacter, length ? 92 + (length % 3) * 16 : 180);
   }
   lines[0].classList.add("typing-caret");
   setTimeout(nextCharacter, 100);
