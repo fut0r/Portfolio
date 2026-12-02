@@ -204,6 +204,11 @@ async function loadRepositories() {
     projectsGrid.innerHTML = repos.map(createProjectMarkup).join("");
   } catch (error) {
     renderStatus(text.error);
+    const portfolio = document.createElement("a");
+    portfolio.className = "project-row";
+    portfolio.href = "https://github.com/fut0r/Portfolio";
+    portfolio.textContent = pageLanguage === "ar" ? "Portfolio — مصدر هذا الموقع ↗" : "Portfolio — source for this site ↗";
+    projectsGrid.append(portfolio);
     console.error("Failed to fetch repositories:", error);
   }
 }
