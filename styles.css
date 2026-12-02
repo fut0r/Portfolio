@@ -149,7 +149,7 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
   .project-seal { grid-column:2; grid-row:1/span 2; width:clamp(122px,34vw,168px); margin:0; }
 }
 @media(prefers-reduced-motion:no-preference){
-  .section-heading:has(.stamp-toggle:not([hidden])) .stamp-impression { animation:stamp-turn 26s linear infinite; }
+  .stamp-impression { animation:stamp-turn 26s linear infinite; }
   .route-mark .pen-line { stroke-dasharray:1; animation:draw-arrow 1.25s ease-out both; }
   @keyframes draw-arrow { from {stroke-dashoffset:1} }
   .key-strike { display:inline-block; animation:key-strike .13s ease-out both; }
@@ -181,7 +181,3 @@ main:has(.hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));colum
     100% {transform:translate(35px,-7px)}
   }
 }
-
-.stamp-toggle { margin-block-start:.5rem; font-size:.8rem; min-height:24px; }
-.paused .stamp-impression { animation-play-state:paused; }
-@media(prefers-reduced-motion:reduce){ .stamp-toggle { display:none; } }
