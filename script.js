@@ -4,8 +4,8 @@ const languagePopup = document.getElementById("language-popup");
 const themeToggle = document.getElementById("theme-toggle");
 
 const githubUser = "fut0r";
-const repoEndpoint = `https://api.github.com/users/${githubUser}/repos?per_page=100&sort=updated`;
-const repoCacheKey = "fut0r:repos";
+const repoEndpoint = `https://api.github.com/users/${githubUser}/repos?per_page=100&sort=pushed&direction=desc`;
+const repoCacheKey = "fut0r:repos:pushed";
 const repoCacheTtl = 30 * 60 * 1000;
 const projectCount = 5;
 
@@ -319,6 +319,8 @@ function typeName(heading) {
 
   const lines = [...heading.children].filter(element => element.tagName === "SPAN");
   const words = lines.map(line => line.textContent);
+  // Keep both scripts within the same short phrase duration.
+  const interval = 1080 / words.join("").length;
   let lineIndex = 0;
   let length = 0;
   for (const line of lines) line.textContent = "\u200b";
@@ -349,10 +351,21 @@ function typeName(heading) {
       lineIndex++;
       length = 0;
     }
-    if (lineIndex < words.length) setTimeout(nextCharacter, length ? 92 + (length % 3) * 16 : 180);
+    if (lineIndex < words.length) setTimeout(nextCharacter, length ? interval + (length % 3) * 16 : 210);
   }
   lines[0].classList.add("typing-caret");
   setTimeout(nextCharacter, 100);
 }
 const heroName = document.querySelector(".typed-name");
 if (heroName) typeName(heroName);
+
+const notebook = document.querySelector(".journal-notebook");
+if (notebook && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      notebook.classList.add("writing");
+      observer.disconnect();
+    }
+  }, { threshold: 0.45 });
+  observer.observe(notebook);
+}
