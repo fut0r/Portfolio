@@ -57,7 +57,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Roboto:wght@200;300;400;500&display=swap"
     />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <script src="design.js"></script>
+    <link rel="stylesheet" href="styles.css?v=3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -87,7 +88,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="page-shell">
-      <div class="paper-grain" aria-hidden="true"></div>
+
 
       <header class="topbar" aria-label="Site header">
         <a class="wordmark" href="#home">fut0r</a>
@@ -99,7 +100,7 @@
           <a href="#projects">Projects</a>
           <a href="#work">Now</a>
           <a href="#contact">Contact</a>
-        </nav>
+        <a href="blog.html">Blog</a></nav>
 
         <div class="toolbar">
           <button class="toolbar-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -130,12 +131,12 @@
             <a class="language-option" href="arabic.html" hreflang="ar" lang="ar">العربية</a>
           </div>
         </div>
-      </header>
+      <label class="design-choice">Design <select id="design"><option value="swiss">Swiss / International Style</option><option value="brutalist">Brutalist Design</option><option value="modernist">Modernist Design</option><option value="apple">Apple-inspired Design</option><option value="typography">Typography-driven Design</option><option value="blog">Blog Website Design</option><option value="minimal">Minimalist Design</option></select></label></header>
 
       <main id="main">
         <section class="hero section" id="home">
           <div class="hero-frame">
-            <div class="study-strip" aria-hidden="true"><img src="assets/studies/geometry.svg" width="180" height="120" alt=""><img src="assets/studies/sculpture.svg" width="180" height="120" alt=""><img src="assets/studies/halftone.svg" width="180" height="120" alt=""></div><div class="hero-top">
+            <div class="hero-top">
               <div class="hero-copy">
                 <p class="eyebrow">Full Stack Developer</p>
                 <h1>fut0r</h1>
@@ -164,7 +165,7 @@
         <section class="section" id="about">
           <div class="section-heading">
             <p class="section-label">About</p>
-            <h2>A bit about me.</h2><div class="study-strip" aria-hidden="true"><img src="assets/studies/blob.svg" width="180" height="120" alt="" loading="lazy"><img src="assets/studies/line.svg" width="180" height="120" alt="" loading="lazy"></div>
+            <h2>A bit about me.</h2>
           </div>
           <div class="section-body prose">
             <p>
@@ -181,7 +182,7 @@
         <section class="section" id="approach">
           <div class="section-heading">
             <p class="section-label">Approach</p>
-            <h2>How I work.</h2><div class="study-strip" aria-hidden="true"><img src="assets/studies/grid.svg" width="180" height="120" alt="" loading="lazy"><img src="assets/studies/wireframe.svg" width="180" height="120" alt="" loading="lazy"></div>
+            <h2>How I work.</h2>
           </div>
           <div class="section-body prose">
             <p>
@@ -207,7 +208,7 @@
             </p>
             <div class="projects-list" id="projects-grid" aria-live="polite">
               <article class="project-row project-row--status">
-                <p>Loading repositories...</p>
+                <p>Browse my repositories on GitHub below.</p>
               </article>
             </div>
             <a class="projects-more" href="https://github.com/fut0r?tab=repositories" target="_blank" rel="noopener noreferrer">
@@ -219,7 +220,7 @@
         <section class="section" id="work">
           <div class="section-heading">
             <p class="section-label">Now</p>
-            <h2>What I'm doing right now.</h2><div class="study-strip" aria-hidden="true"><img src="assets/studies/contours.svg" width="180" height="120" alt="" loading="lazy"><img src="assets/studies/orbit.svg" width="180" height="120" alt="" loading="lazy"></div>
+            <h2>What I'm doing right now.</h2>
           </div>
           <div class="section-body prose">
             <p>
@@ -236,7 +237,7 @@
             </p>
           </div>
         </section>
-      </main>
+      <section class="journal-entry"><p class="section-label">Blog</p><h2><a href="blog.html">Welcome to My Blog</a></h2></section></main>
 
       <footer class="footer" id="contact">
         <div class="footer-intro">
@@ -339,6 +340,6 @@
       </footer>
     </div>
 
-    <script src="script.js?v=2" defer></script>
+    <script src="script.js?v=3" defer></script>
   </body>
 </html>

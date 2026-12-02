@@ -40,27 +40,6 @@ const uiText = {
 
 const text = uiText[pageLanguage];
 
-const languageColors = {
-  Python: "#3572a5",
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  "C++": "#f34b7d",
-  C: "#555555",
-  "C#": "#178600",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  Shell: "#89e051",
-  Go: "#00add8",
-  Rust: "#dea584",
-  Java: "#b07219",
-  Kotlin: "#a97bff",
-  PHP: "#4f5d95",
-  Ruby: "#701516",
-  Lua: "#000080",
-  Dart: "#00b4ab",
-  Vue: "#41b883",
-  Svelte: "#ff3e00"
-};
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>'"]/g, (char) => {
@@ -108,7 +87,6 @@ function createProjectMarkup(repo) {
     ? escapeHtml(repo.description)
     : text.fallbackDescription;
   const language = repo.language ? escapeHtml(repo.language) : text.unspecified;
-  const languageColor = languageColors[repo.language] || "#8d8e86";
   const name = escapeHtml(repo.name);
   const stars = Number(repo.stargazers_count) || 0;
   const updated = formatRelativeDate(repo.pushed_at || repo.updated_at);
@@ -138,7 +116,7 @@ function createProjectMarkup(repo) {
       </div>
       <p class="project-description" dir="auto">${description}</p>
       <div class="project-meta">
-        <span class="project-language" style="--lang-color: ${languageColor}">${language}</span>
+        <span class="project-language">${language}</span>
         ${starsMarkup}
         ${updatedMarkup}
       </div>
@@ -178,6 +156,7 @@ function writeRepoCache(repos) {
 
 async function fetchRepositories() {
   const response = await fetch(repoEndpoint, {
+    signal: AbortSignal.timeout(7000),
     headers: {
       Accept: "application/vnd.github+json"
     }
