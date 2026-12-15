@@ -4,22 +4,45 @@
   var $list = $('#projects-grid');
   var lang = document.documentElement.lang;
   var arabic = lang === 'ar';
-  var cacheKey = 'fut0r:repos:pushed';
   var halfHour = 30 * 60 * 1000;
 
+  // Keep the pins in profile order, even when GitHub is unavailable.
+  var pinned = [
+    {
+      full_name: 'fut0r/Portfolio',
+      description: "My website",
+      language: 'HTML',
+      stargazers_count: 1,
+      pushed_at: '2026-12-15T18:02:46Z'
+    },
+    {
+      full_name: 'fut0r/Arabdev',
+      description: "ArabDev is where developers publish technical posts, follow each other's work and discuss code — in Arabic and English.",
+      language: 'HTML',
+      stargazers_count: 1,
+      pushed_at: '2026-12-14T00:40:30Z'
+    },
+    {
+      full_name: 'fut0r/al-muslim',
+      description: "Al-Muslim is a small, fast Islamic companion app. Prayer times are calculated on your device, the full Quran ships with the app, and nothing about you is sent anywhere. There are no accounts, no ads and no analytics.",
+      language: 'TypeScript',
+      stargazers_count: 2,
+      pushed_at: '2026-11-22T23:13:47Z'
+    },
+    {
+      full_name: 'Masrofii/Commandor_dev_pack',
+      description: "Commandor Mail — Self-Hosted Temporary Email & Alias Platform with Web Dashboard and Telegram Bot",
+      language: 'JavaScript',
+      stargazers_count: 2,
+      pushed_at: '2026-10-27T21:36:45Z'
+    }
+  ];
+
   var messages = arabic ? {
-    loading: 'جارٍ تحميل المستودعات...',
-    empty: 'لا يوجد شيء عام هنا بعد.',
-    error: 'تعذّر تحميل مشاريعي من GitHub الآن، لكنها كلها موجودة على حسابي.',
-    source: 'Portfolio — مصدر هذا الموقع',
     description: 'لا يوجد وصف بعد.',
     other: 'أخرى',
     updated: 'آخر تحديث'
   } : {
-    loading: 'Loading repositories...',
-    empty: 'Nothing public here yet.',
-    error: "Couldn't load my projects from GitHub right now. They're all on my profile though.",
-    source: 'Portfolio — source for this site',
     description: 'No description yet.',
     other: 'Other',
     updated: 'Updated'
@@ -49,17 +72,17 @@
     return relativeTime.format(0, 'minute');
   }
 
-  function projectLink(repo) {
-    var name = repo.name;
+  function showProject($link, repo) {
+    var parts = repo.full_name.split('/');
     var stars = repo.stargazers_count;
     var updated = updatedAt(repo.pushed_at || repo.updated_at);
-    var $link = $('<a class="list-group-item" target="_blank" rel="noopener noreferrer">');
     var $title = $('<h3 class="list-group-item-heading">');
+    var $name = $('<bdi>').appendTo($title);
     var $description = $('<p class="list-group-item-text" dir="auto">');
     var $meta = $('<div class="project-meta text-muted">');
 
-    $link.attr('href', 'https://github.com/fut0r/' + encodeURIComponent(name));
-    $title.append($('<bdi>').text(name));
+    if (parts[0] !== 'fut0r') $name.text(parts[0] + '/').append('<wbr>');
+    $name.append(document.createTextNode(parts[1]));
     $description.text(repo.description || messages.description);
     $meta.append($('<span class="label label-default" dir="auto">').text(repo.language || messages.other));
 
@@ -83,34 +106,14 @@
         .appendTo($meta);
     }
 
-    return $link.append($title, $description, $meta);
+    $link.empty().append($title, $description, $meta);
   }
 
-  function showProjects(repos) {
-    if (!repos.length) {
-      $list.find('p').text(messages.empty);
-      return;
-    }
-
-    $list.empty();
-    $.each(repos, function (_, repo) {
-      $list.append(projectLink(repo));
-    });
-  }
-
-  function showError() {
-    $list.find('p').text(messages.error);
-    $('<a class="list-group-item source-link" href="https://github.com/fut0r/Portfolio" target="_blank" rel="noopener noreferrer">')
-      .text(messages.source + ' ')
-      .append('<span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>')
-      .appendTo($list);
-  }
-
-  function cachedProjects() {
+  function cachedProject(key, name) {
     try {
-      var cache = JSON.parse(sessionStorage.getItem(cacheKey));
-      if (cache && Date.now() - cache.savedAt < halfHour && Array.isArray(cache.repos)) {
-        return cache.repos;
+      var cache = JSON.parse(sessionStorage.getItem(key));
+      if (cache && cache.repo && cache.repo.full_name === name && Date.now() - cache.savedAt < halfHour) {
+        return cache.repo;
       }
     } catch (error) {
       // A blocked or unreadable cache just means another request.
@@ -118,33 +121,29 @@
     return null;
   }
 
-  var cached = cachedProjects();
-  if (cached) {
-    showProjects(cached);
-    return;
-  }
+  $list.empty();
+  $.each(pinned, function (_, pin) {
+    var key = 'fut0r:pin:' + pin.full_name;
+    var cached = cachedProject(key, pin.full_name);
+    var $link = $('<a class="list-group-item" target="_blank" rel="noopener noreferrer">')
+      .attr('href', 'https://github.com/' + pin.full_name)
+      .appendTo($list);
 
-  $list.find('p').text(messages.loading);
-  $.ajax({
-    url: 'https://api.github.com/users/fut0r/repos',
-    data: { per_page: 100, sort: 'pushed', direction: 'desc' },
-    dataType: 'json',
-    timeout: 7000
-  }).done(function (repos) {
-    if (!Array.isArray(repos)) {
-      showError();
-      return;
-    }
+    showProject($link, cached || pin);
+    if (cached) return;
 
-    var recent = $.grep(repos, function (repo) {
-      return !repo.fork && !repo.archived && repo.name !== 'fut0r';
-    }).slice(0, 5);
-
-    showProjects(recent);
-    try {
-      sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), repos: recent }));
-    } catch (error) {
-      // Storage is optional.
-    }
-  }).fail(showError);
+    $.ajax({
+      url: 'https://api.github.com/repos/' + pin.full_name,
+      dataType: 'json',
+      timeout: 7000
+    }).done(function (repo) {
+      if (!repo || repo.full_name !== pin.full_name) return;
+      showProject($link, repo);
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), repo: repo }));
+      } catch (error) {
+        // Storage is optional.
+      }
+    });
+  });
 }(jQuery));
