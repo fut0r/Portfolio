@@ -1,0 +1,11 @@
+{
+  "name": "fut0r-portfolio",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/vendor.js"
+  },
+  "dependencies": {
+    "bootstrap": "3.4.1",
+    "jquery": "3.7.1"
+  }
+}
