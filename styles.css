@@ -1,0 +1,260 @@
+/* Bootstrap 3 supplies the grid, type scale, navbar, buttons and list groups. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #1d1f21);
+  --ink: light-dark(#333, #ededed);
+  --muted: light-dark(#666, #b7babc);
+  --link: light-dark(#337ab7, #82bde9);
+  --hover: light-dark(#23527c, #bbdfff);
+  --rule: light-dark(#ddd, #474a4e);
+  --wash: light-dark(#f5f5f5, #272a2d);
+  --intro: light-dark(#eee, #282b2e);
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main { flex: 1 0 auto; scroll-margin-top: 55px; }
+section[id], article[id] { scroll-margin-top: 20px; }
+
+body:lang(ar), a:lang(ar), button:lang(ar), p:lang(ar) {
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+
+a, a.list-group-item .list-group-item-heading, a.source-link { color: var(--link); }
+a:hover, a:focus, a.list-group-item:hover .list-group-item-heading { color: var(--hover); }
+.text-muted, .location, .project-meta, .project-stars { color: var(--muted); }
+.page-header, .img-thumbnail, .panel-default, .panel-default > .panel-heading,
+.well, .list-group-item, .dropdown-menu { border-color: var(--rule); }
+.img-thumbnail, .panel, .list-group-item, .dropdown-menu { background: var(--paper); }
+.panel-default > .panel-heading, .well, a.list-group-item:hover, a.list-group-item:focus,
+.dropdown-menu > li:not(.active) > a:hover, .dropdown-menu > li:not(.active) > a:focus {
+  color: var(--ink);
+  background: var(--wash);
+}
+a.list-group-item, .dropdown-menu > li:not(.active) > a { color: var(--ink); }
+.dropdown-header { color: var(--muted); }
+.label-default { background: #686868; }
+.skip-link:focus { display: block; padding: 10px; text-align: center; }
+
+/* Navigation */
+.navbar { margin-bottom: 0; }
+.navbar-inverse .navbar-brand {
+  font: 600 22px/20px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #fff;
+}
+
+.navbar-inverse .navbar-nav > li > a, .nav-tool { color: #bbb; }
+.tools { display: flex; align-items: center; }
+.nav-tool {
+  display: block;
+  padding: 15px;
+  line-height: 20px;
+  border: 0;
+  background: transparent;
+}
+
+.nav-tool:hover, .nav-tool:focus, .nav-tool[aria-expanded="true"] {
+  color: #fff;
+  background: #080808;
+}
+
+#theme-toggle { font-size: 16px; }
+#language-trigger .glyphicon { margin-inline-end: 4px; }
+#language-popup { margin-top: 0; }
+#language-popup:not([hidden]) { display: block; }
+html:not(.js) :is(.navbar-toggle, .tools button) { display: none; }
+html:not(.js) #navigation { display: block; }
+
+/* Profile */
+.jumbotron {
+  background: var(--intro);
+  color: inherit;
+}
+
+.intro {
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+
+.portrait { text-align: center; }
+.portrait img {
+  width: 250px;
+  background: white;
+  border-color: #ccc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .12);
+}
+
+.intro h1 { margin: 0 0 8px; }
+.typing::after {
+  content: "";
+  border-inline-end: 2px solid;
+  margin-inline-start: 2px;
+}
+
+.intro .location { font-size: 17px; font-weight: 400; }
+.location .glyphicon { font-size: 15px; }
+.intro .bio { margin: 0 0 22px; max-width: 54rem; font-weight: 300; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn .glyphicon { margin-inline-end: 5px; font-size: .88em; }
+.btn .glyphicon-folder-open { margin-inline-end: 8px; }
+
+.profile, .subpage { font-size: 16px; line-height: 1.6; }
+.profile:lang(ar), .subpage:lang(ar) { font-size: 17px; line-height: 1.85; }
+.page-header { margin: 35px 0 16px; padding-bottom: 11px; }
+.page-header .glyphicon {
+  margin-inline-end: 5px;
+  font-size: .73em;
+  color: var(--muted);
+}
+
+.page-header .glyphicon-folder-open { margin-inline-end: 10px; }
+.prose p, .subpage article > p { margin-bottom: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.journal h3 { margin: 0; }
+.journal-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 20px;
+}
+
+.journal-link .glyphicon { font-size: 13px; }
+
+/* GitHub repositories */
+#projects-grid { margin: 18px 0 12px; font-size: 14px; }
+#projects-grid .list-group-item { padding: 14px 17px; overflow-wrap: anywhere; }
+#projects-grid .list-group-item-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.project-stars { font-size: 13px; font-weight: 400; white-space: nowrap; }
+.project-stars .glyphicon { color: #b57a0b; }
+.list-group-item-text { line-height: 1.45; }
+[dir="rtl"] .list-group-item-text { text-align: right; }
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.project-meta .label { font-size: 11px; }
+.project-meta .glyphicon { margin-inline-end: 2px; font-size: 11px; }
+.glyphicon-new-window, .footer-bottom .glyphicon { margin-inline-start: 3px; font-size: .8em; }
+
+/* Blog, privacy and error pages */
+.subpage { padding-top: 40px; }
+.subpage h1 { margin-top: 0; }
+.byline { margin: 14px 0 24px; font-size: 15px; }
+.byline .glyphicon, .panel-heading .glyphicon { margin-inline-end: 4px; }
+figure { margin-bottom: 24px; }
+figcaption { padding-top: 4px; text-align: end; font-size: 13px; }
+.construction-notice { margin: 28px 0 0; }
+.privacy { max-width: 760px; margin: auto; }
+.not-found { text-align: center; }
+.not-found .actions { justify-content: center; margin-top: 28px; }
+
+/* Footer */
+.site-footer {
+  margin-top: 55px;
+  padding: 30px 0 22px;
+  border-top: 1px solid var(--rule);
+  background: var(--wash);
+  line-height: 1.7;
+}
+
+.site-footer h2 { margin: 16px 0 8px; font-size: 16px; font-weight: 600; }
+.contact-note { font-size: 18px; }
+.contact-note .glyphicon { margin-inline-end: 5px; }
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(10px, 1.25vw, 16px);
+  margin-bottom: 4px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+}
+
+[data-theme="dark"] .social-links img { filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .social-links img { filter: invert(1); }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.footer-bottom a:last-child { margin-inline-start: auto; }
+
+/* Bootstrap 3 uses physical left/right floats. Mirror the columns in Arabic. */
+[dir="rtl"] .navbar-brand { float: right; }
+[dir="rtl"] .navbar-toggle { float: left; margin: 8px 0 8px 15px; }
+[dir="rtl"] .dropdown-menu { left: 0; right: auto; text-align: right; }
+[dir="rtl"] .nav, [dir="rtl"] .list-unstyled { padding-right: 0; }
+[dir="rtl"] h1, [dir="rtl"] h2 { line-height: 1.35; }
+
+@media (min-width: 768px) {
+  .intro .row { display: flex; flex-direction: row-reverse; align-items: center; }
+  .navbar-header { margin-inline-end: 18px; }
+  [dir="rtl"] .navbar-header, [dir="rtl"] .navbar-nav, [dir="rtl"] .navbar-nav > li,
+  [dir="rtl"] .site-footer section { float: right; }
+  [dir="rtl"] .navbar > .container .navbar-brand { margin: 0 -15px 0 0; }
+  [dir="rtl"] .navbar-right { float: left !important; margin: 0 0 0 -15px; }
+}
+
+@media (min-width: 992px) {
+  .prose { padding-inline-end: 45px; }
+  #projects, .contents { float: right; }
+  [dir="rtl"] .prose, [dir="rtl"] .subpage .col-md-8 { float: right; }
+  [dir="rtl"] #projects, [dir="rtl"] .contents { float: left; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .intro h1 { font-size: 49px; }
+  .portrait img { width: 220px; }
+}
+
+@media (max-width: 767px) {
+  .subpage { width: 100%; }
+  .tools { position: absolute; top: 0; inset-inline-end: 70px; }
+  .nav-tool { padding-inline: 10px; }
+  .intro { text-align: center; }
+  .portrait img { width: 142px; margin-bottom: 16px; }
+  .intro h1 { font-size: clamp(31px, 9vw, 42px); }
+  .intro .location { margin-bottom: 13px; font-size: 15px; }
+  .intro .bio { margin: 0 auto 20px; font-size: 18px; }
+  .actions { justify-content: center; }
+  .btn-lg { font-size: 16px; padding: 9px 13px; }
+  .page-header { margin-top: 28px; }
+  h2.page-header { font-size: 26px; }
+  .site-footer { margin-top: 36px; }
+  .subpage { padding-top: 25px; }
+  .subpage h1 { font-size: 32px; }
+  .footer-bottom { column-gap: 12px; }
+}

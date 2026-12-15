@@ -1,0 +1,16 @@
+# Zyad Mohamed (fut0r)
+
+> Personal developer portfolio and blog, available in English and Arabic.
+
+## Portfolio
+- [English homepage](https://fut0r.arabdev.site/): About Zyad, his approach and his projects.
+- [Arabic homepage](https://fut0r.arabdev.site/arabic.html): نبذة عن زياد ومشاريعه.
+- [Public repositories](https://github.com/fut0r?tab=repositories): Current project information.
+
+## Writing
+- [Welcome to My Blog](https://fut0r.arabdev.site/blog.html)
+- [مرحبًا بكم في مدونتي](https://fut0r.arabdev.site/blog-ar.html)
+
+## Privacy
+- [Privacy](https://fut0r.arabdev.site/privacy.html)
+- [الخصوصية](https://fut0r.arabdev.site/privacy-ar.html)

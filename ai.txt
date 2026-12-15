@@ -1,0 +1,5 @@
+The site's public crawler instructions apply to all user agents and are published at:
+https://fut0r.arabdev.site/robots.txt
+
+Bilingual content index:
+https://fut0r.arabdev.site/llms.txt

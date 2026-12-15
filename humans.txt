@@ -1,0 +1,6 @@
+Site owner: Zyad Mohamed (fut0r)
+Location: Alexandria, Egypt
+Contact: fut0r@ornyx.org
+Languages: English, Arabic
+Source: https://github.com/fut0r/Portfolio
+Built with: HTML, CSS and JavaScript
