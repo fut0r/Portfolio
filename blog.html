@@ -42,11 +42,9 @@
     <link rel="manifest" href="site.webmanifest">
 
     <script src="theme.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;display=swap">
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="blog.css">
 
     <script type="application/ld+json">
       {
@@ -96,10 +94,10 @@
   <body>
     <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
 
-    <header class="navbar navbar-inverse navbar-static-top" aria-label="Site header">
+    <header class="navbar navbar-static-top blog-masthead" aria-label="Site header">
       <div class="container">
         <div class="navbar-header">
-          <a class="navbar-brand" href="index.html#home" lang="en" dir="ltr">fut0r</a>
+          <a class="navbar-brand visible-xs" href="index.html#home" lang="en" dir="ltr">fut0r</a>
           <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                   data-target="#navigation" aria-controls="navigation" aria-expanded="false">
             <span class="sr-only">Toggle navigation</span>
@@ -135,54 +133,80 @@
             <li><a href="index.html#about">About</a></li>
             <li><a href="index.html#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li class="active"><a href="blog.html" aria-current="page">Blog</a></li>
+            <li class="dropdown active">
+              <a href="blog.html" class="dropdown-toggle" id="blog-menu" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Blog <span class="caret"></span>
+              </a>
+              <ul class="dropdown-menu post-menu" aria-labelledby="blog-menu">
+                <li><a href="bootstrap-blog.html">Why did I switch to Bootstrap 3 in my website?</a></li>
+                <li class="active"><a href="blog.html" aria-current="page">Welcome to My Blog</a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main class="container subpage" id="main">
+    <main class="container" id="main">
+      <header class="blog-header">
+        <h1 class="blog-title">Zyad’s Blog</h1>
+        <p class="lead blog-description">Doing bunch of different things in this space</p>
+      </header>
+
       <div class="row">
-        <nav class="col-md-4 contents" aria-label="Articles">
-          <div class="panel panel-default">
-            <div class="panel-heading">
-              <h2 class="panel-title">
-                <span class="glyphicon glyphicon-list" aria-hidden="true"></span> Articles
-              </h2>
-            </div>
-            <div class="list-group">
-              <a class="list-group-item" href="#welcome">Welcome to My Blog</a>
-            </div>
-          </div>
-        </nav>
-        <div class="col-md-8">
+        <div class="col-sm-8 blog-main">
           <article id="welcome">
             <header>
-              <h1>Welcome to My Blog</h1>
-              <p class="byline text-muted">
-                <span class="glyphicon glyphicon-user" aria-hidden="true"></span> Zyad Mohamed &nbsp; <span class="glyphicon glyphicon-book" aria-hidden="true"></span> Blog
-              </p>
+              <h2 class="blog-post-title">Welcome to My Blog</h2>
+              <p class="blog-post-meta">By <a href="index.html#about" rel="author">Zyad Mohamed</a></p>
             </header>
+            <p>Welcome to my blog!</p>
+            <p>I'm Zyad Mohamed, a developer from Alexandria, Egypt. I'm interested in open-source projects and free software that have real value and serve a purpose.</p>
+            <hr>
+            <p>I have no idea what I'll end up using this space for yet. I might use it to announce projects I've built, share a few tips, or maybe just write about what I do during my day.</p>
             <figure>
               <picture>
-                <source type="image/webp" sizes="(max-width: 991px) 95vw, 750px"
+                <source type="image/webp" sizes="(max-width: 767px) 95vw, (max-width: 991px) 470px, 617px"
                         srcset="assets/blog/typewriter-540.webp 540w, assets/blog/typewriter-976.webp 976w">
-                <img class="img-responsive img-thumbnail" src="assets/blog/typewriter.jpg"
+                <img class="img-responsive" src="assets/blog/typewriter.jpg"
                      width="976" height="697" alt="A person typing on a typewriter">
               </picture>
               <figcaption><a href="https://www.rawpixel.com/image/12240004">Rawpixel</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption>
             </figure>
-            <p>Welcome to my blog!</p>
-            <p>I'm Zyad Mohamed, a developer from Alexandria, Egypt. I'm interested in open-source projects and free software that have real value and serve a purpose.</p>
-            <p>I have no idea what I'll end up using this space for yet. I might use it to announce projects I've built, share a few tips, or maybe just write about what I do during my day.</p>
             <p>If you have any questions or would like to contribute, feel free to contact me by email: <a href="mailto:fut0r@ornyx.org" dir="ltr">fut0r@ornyx.org</a></p>
             <p>Thanks for visiting my blog and my website.</p>
           </article>
-          <aside class="well text-center construction-notice">
+          <div class="well text-center construction-notice">
             <p>This page still needs work, wait for it!</p>
             <img class="img-responsive center-block" src="assets/blog/image.gif" alt="" width="400" height="125" loading="lazy">
-          </aside>
+          </div>
         </div>
+
+        <aside class="col-sm-3 col-sm-offset-1 blog-sidebar">
+          <section class="sidebar-module sidebar-module-inset">
+            <h2>About</h2>
+            <p>I’m Zyad Mohamed, a developer from Alexandria, Egypt. I build web apps and I’m interested in free and open-source software.</p>
+          </section>
+
+          <nav class="sidebar-module" aria-label="Posts">
+            <h2>Posts</h2>
+            <ul class="list-unstyled">
+              <li><a href="bootstrap-blog.html">Why did I switch to Bootstrap 3 in my website?</a></li>
+              <li><a href="blog.html" aria-current="page">Welcome to My Blog</a></li>
+            </ul>
+          </nav>
+
+          <section class="sidebar-module">
+            <h2>Elsewhere</h2>
+            <ul class="list-unstyled">
+              <li><a href="https://github.com/fut0r">GitHub</a></li>
+              <li><a href="https://x.com/fut0r">X</a></li>
+              <li><a href="https://codeberg.org/fut0r">Codeberg</a></li>
+              <li><a href="https://dev.to/fut0r">Dev.to</a></li>
+            </ul>
+          </section>
+        </aside>
       </div>
     </main>
 

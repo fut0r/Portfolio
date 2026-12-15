@@ -70,8 +70,27 @@ body:lang(ar), a:lang(ar), button:lang(ar), p:lang(ar) {
 
 #theme-toggle { font-size: 16px; }
 .tools .dropdown-menu { margin-top: 0; }
+.post-menu, a.journal-link {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.post-menu > li > a { padding: 6px 18px; white-space: normal; word-wrap: break-word; }
+.post-menu:lang(ar) { font-size: 17px; }
+.post-menu a:lang(ar) { font-family: inherit; }
+[dir="rtl"] .navbar-nav .post-menu { right: 0; left: auto; }
+
+.navbar .navbar-toggle:focus-visible,
+.navbar .dropdown-toggle:focus-visible,
+.navbar .dropdown-menu > li > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.navbar .navbar-toggle:focus-visible { color: #fff; }
+
 .no-js .navbar-toggle, .no-js .tools button { display: none; }
 .no-js .navbar-collapse { display: block; }
+.no-js .navbar-nav .dropdown:hover .post-menu { display: block; }
+.no-js .navbar-nav .dropdown:focus-within .post-menu { display: block; }
 
 /* Introduction */
 .intro {
@@ -134,7 +153,7 @@ body:lang(ar), a:lang(ar), button:lang(ar), p:lang(ar) {
 .btn .glyphicon, .page-header .glyphicon, .contact-note .glyphicon { margin-right: 5px; }
 .btn .glyphicon-folder-open { margin-right: 8px; }
 .page-header .glyphicon-folder-open { margin-right: 10px; }
-.byline .glyphicon, .panel-heading .glyphicon, .dropdown-toggle .glyphicon { margin-right: 4px; }
+.dropdown-toggle .glyphicon { margin-right: 4px; }
 
 /* Repositories */
 a.list-group-item, a.list-group-item:focus, a.list-group-item:hover { color: #333; }
@@ -178,21 +197,21 @@ a.list-group-item:hover .list-group-item-heading { color: #23527c; }
 
 /* Blog and secondary pages */
 .journal h3 { margin: 0; }
+.journal h3 + h3 { margin-top: 15px; }
 .journal-link {
   display: flex;
   align-items: center;
   font-size: 20px;
+  line-height: 1.35;
 }
 
-.journal-link picture { margin-right: 15px; flex: none; }
-.journal-link img { display: block; }
-.journal-link .glyphicon { margin-left: 15px; font-size: 13px; }
+.journal-link > span { min-width: 0; word-wrap: break-word; }
+.journal-link .img-thumbnail { width: 112px; margin-right: 15px; flex: none; }
+.journal-link img { display: block; max-width: 100%; height: auto; }
+.journal-link .post-logo { width: 72%; margin: auto; border-radius: 17%; }
+.journal-link .glyphicon { margin-left: 15px; font-size: 13px; flex: none; }
 .subpage { padding-top: 40px; }
 .subpage h1 { margin-top: 0; }
-.byline { margin: 14px 0 24px; font-size: 15px; }
-figure { margin-bottom: 24px; }
-figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
-.construction-notice { margin: 28px 0 0; }
 .privacy { max-width: 760px; margin: auto; }
 .not-found .actions { justify-content: center; margin-top: 28px; }
 
@@ -206,6 +225,8 @@ figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
 }
 
 .site-footer h2 { margin: 16px 0 8px; font-size: 16px; font-weight: 600; }
+.site-footer a { color: #2d6da3; }
+article p a { text-decoration: underline; }
 .contact-note { font-size: 18px; }
 .social-links { display: flex; flex-wrap: wrap; margin-bottom: 4px; }
 .social-links li { display: inline-block; }
@@ -235,25 +256,24 @@ figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
 [dir="rtl"] .dropdown-menu { left: 0; right: auto; text-align: right; }
 [dir="rtl"] .nav, [dir="rtl"] .list-unstyled { padding-right: 0; }
 [dir="rtl"] .list-group-item-text { text-align: right; }
-[dir="rtl"] figcaption { text-align: left; }
 [dir="rtl"] .typing:after { margin: 0 2px 0 0; }
 [dir="rtl"] .actions .btn + .btn { margin: 0 10px 0 0; }
 [dir="rtl"] .btn .glyphicon, [dir="rtl"] .page-header .glyphicon,
 [dir="rtl"] .contact-note .glyphicon, [dir="rtl"] .social-links img { margin: 0 0 0 5px; }
 [dir="rtl"] .btn .glyphicon-folder-open { margin-left: 8px; }
 [dir="rtl"] .page-header .glyphicon-folder-open { margin-left: 10px; }
-[dir="rtl"] .byline .glyphicon, [dir="rtl"] .panel-heading .glyphicon,
 [dir="rtl"] .dropdown-toggle .glyphicon { margin: 0 0 0 4px; }
 [dir="rtl"] .project-meta time { margin: 0 12px 0 0; }
 [dir="rtl"] .project-meta .glyphicon { margin: 0 0 0 2px; }
 [dir="rtl"] .glyphicon-new-window, [dir="rtl"] .footer-bottom .glyphicon { margin: 0 3px 0 0; }
-[dir="rtl"] .journal-link picture { margin: 0 0 0 15px; }
+[dir="rtl"] .journal-link .img-thumbnail { margin: 0 0 0 15px; }
 [dir="rtl"] .journal-link .glyphicon { margin: 0 15px 0 0; }
 [dir="rtl"] .social-links li + li { margin: 0 1.25vw 0 0; }
 [dir="rtl"] .footer-bottom > span { margin: 0 0 0 24px; }
 [dir="rtl"] .footer-bottom a:last-child { margin: 0 auto 0 0; }
 
 @media (min-width: 768px) {
+  .post-menu { width: 330px; max-height: 75vh; overflow-y: auto; }
   .intro .row { display: flex; flex-direction: row-reverse; align-items: center; }
   .portrait { float: right; }
   [dir="rtl"] .portrait { float: left; }
@@ -274,10 +294,10 @@ figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
 
 @media (min-width: 992px) {
   .prose { padding-right: 45px; }
-  #projects, .contents { float: right; }
+  #projects { float: right; }
   [dir="rtl"] .prose { padding: 0 15px 0 45px; }
-  [dir="rtl"] .prose, [dir="rtl"] .subpage .col-md-8 { float: right; }
-  [dir="rtl"] #projects, [dir="rtl"] .contents { float: left; }
+  [dir="rtl"] .prose { float: right; }
+  [dir="rtl"] #projects { float: left; }
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
@@ -318,6 +338,11 @@ figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
   [dir="rtl"] .footer-bottom > span { margin: 0 0 0 12px; }
 }
 
+@media (max-width: 420px) {
+  .journal-link { font-size: 18px; }
+  .journal-link .img-thumbnail { width: 86px; }
+}
+
 @media (max-width: 344px) {
   .intro h1 { font-size: 31px; }
 }
@@ -354,7 +379,7 @@ figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
 [data-theme="dark"] .intro,
 [data-theme="dark"] .site-footer,
 [data-theme="dark"] .footer-bottom,
-[data-theme="dark"] .journal-link img,
+[data-theme="dark"] .journal-link .img-thumbnail,
 [data-theme="dark"] figure img,
 [data-theme="dark"] .panel-default,
 [data-theme="dark"] .panel-heading,

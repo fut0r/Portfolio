@@ -134,7 +134,16 @@
             <li><a href="#about">نبذة</a></li>
             <li><a href="#projects">المشاريع</a></li>
             <li><a href="#contact">تواصل</a></li>
-            <li><a href="blog-ar.html">المدونة</a></li>
+            <li class="dropdown">
+              <a href="blog-ar.html" class="dropdown-toggle" id="blog-menu" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                المدونة <span class="caret"></span>
+              </a>
+              <ul class="dropdown-menu post-menu" aria-labelledby="blog-menu">
+                <li><a href="bootstrap-blog-ar.html">لماذا اتجهت لاستخدام Bootstrap 3؟</a></li>
+                <li><a href="blog-ar.html">مرحبًا بكم في مدونتي</a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
       </div>
@@ -208,17 +217,27 @@
               <p>أحاول أن تكون المشاريع والمستودعات التي أعمل عليها بأفضل صورة وبأكبر قدر ممكن من البساطة. لا يوجد مشروع خالٍ من العيوب، وكثيرًا ما تراودني هذه الأسئلة: هل يستطيع الآخرون فهم هدف المشروع وتوجّهه؟ هل هناك من يستخدم المشروع فعلًا؟</p>
             </section>
 
-            <section class="journal">
+            <section class="journal" id="blog">
               <h2 class="page-header">
                 <span class="glyphicon glyphicon-book" aria-hidden="true"></span> المدونة
               </h2>
               <h3>
+                <a href="bootstrap-blog-ar.html" class="journal-link">
+                  <span class="img-thumbnail">
+                    <img class="post-logo" src="bootstrap3.png" width="73" height="73" alt="" loading="lazy">
+                  </span>
+                  <span>لماذا اتجهت لاستخدام Bootstrap 3؟</span>
+                  <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                </a>
+              </h3>
+              <h3>
                 <a href="blog-ar.html" class="journal-link">
-                  <picture>
+                  <picture class="img-thumbnail">
                     <source type="image/webp" srcset="assets/blog/typewriter-540.webp">
-                    <img class="img-thumbnail" src="assets/blog/typewriter.jpg" width="112" height="80" alt="" loading="lazy">
+                    <img src="assets/blog/typewriter.jpg" width="102" height="73" alt="" loading="lazy">
                   </picture>
-                  مرحبًا بكم في مدونتي <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                  <span>مرحبًا بكم في مدونتي</span>
+                  <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
                 </a>
               </h3>
             </section>

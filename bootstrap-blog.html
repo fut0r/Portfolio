@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.github.com; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="When you first landed on my site, you might’ve wondered, “Why does this website look a bit old?” The answer’s pretty simple. I used Bootstrap 3.">
+    <meta name="author" content="Zyad Mohamed">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d1f21" media="(prefers-color-scheme: dark)">
+
+    <link rel="canonical" href="https://fut0r.arabdev.site/bootstrap-blog.html">
+    <link rel="alternate" hreflang="en" href="https://fut0r.arabdev.site/bootstrap-blog.html">
+    <link rel="alternate" hreflang="ar" href="https://fut0r.arabdev.site/bootstrap-blog-ar.html">
+    <link rel="alternate" hreflang="x-default" href="https://fut0r.arabdev.site/bootstrap-blog.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="fut0r">
+    <meta property="og:title" content="Why did I switch to Bootstrap 3 in my website? — Zyad Mohamed">
+    <meta property="og:description" content="When you first landed on my site, you might’ve wondered, “Why does this website look a bit old?” The answer’s pretty simple. I used Bootstrap 3.">
+    <meta property="og:url" content="https://fut0r.arabdev.site/bootstrap-blog.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ar_EG">
+    <meta property="og:image" content="https://fut0r.arabdev.site/bootstrap3.png">
+    <meta property="og:image:width" content="447">
+    <meta property="og:image:height" content="447">
+    <meta property="og:image:alt" content="Bootstrap 3 logo">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@fut0r">
+    <meta name="twitter:title" content="Why did I switch to Bootstrap 3 in my website? — Zyad Mohamed">
+    <meta name="twitter:description" content="When you first landed on my site, you might’ve wondered, “Why does this website look a bit old?” The answer’s pretty simple. I used Bootstrap 3.">
+    <meta name="twitter:image" content="https://fut0r.arabdev.site/bootstrap3.png">
+
+    <title>Why did I switch to Bootstrap 3 in my website? — Zyad Mohamed</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="blog.css">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://fut0r.arabdev.site/#website",
+            "url": "https://fut0r.arabdev.site/",
+            "name": "fut0r"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://fut0r.arabdev.site/#zyad",
+            "name": "Zyad Mohamed",
+            "alternateName": "fut0r",
+            "url": "https://fut0r.arabdev.site/",
+            "image": "https://fut0r.arabdev.site/profile.jpg",
+            "email": "mailto:fut0r@ornyx.org",
+            "sameAs": [
+              "https://github.com/fut0r",
+              "https://codeberg.org/fut0r",
+              "https://x.com/fut0r",
+              "https://dev.to/fut0r"
+            ]
+          },
+          {
+            "@type": "BlogPosting",
+            "url": "https://fut0r.arabdev.site/bootstrap-blog.html",
+            "inLanguage": "en",
+            "name": "Why did I switch to Bootstrap 3 in my website? — Zyad Mohamed",
+            "description": "When you first landed on my site, you might’ve wondered, “Why does this website look a bit old?” The answer’s pretty simple. I used Bootstrap 3.",
+            "isPartOf": {
+              "@id": "https://fut0r.arabdev.site/#website"
+            },
+            "author": {
+              "@id": "https://fut0r.arabdev.site/#zyad"
+            },
+            "headline": "Why did I switch to Bootstrap 3 in my website?",
+            "datePublished": "2026-12-15",
+            "image": "https://fut0r.arabdev.site/bootstrap3.png"
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar navbar-static-top blog-masthead" aria-label="Site header">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand visible-xs" href="index.html#home" lang="en" dir="ltr">fut0r</a>
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                  data-target="#navigation" aria-controls="navigation" aria-expanded="false">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+        </div>
+
+        <div class="navbar-right tools">
+          <button type="button" class="nav-tool" id="theme-toggle" title="Switch theme" aria-label="Switch theme">
+            <span class="glyphicon glyphicon-adjust" aria-hidden="true"></span>
+          </button>
+
+          <div class="dropdown">
+            <button type="button" class="nav-tool dropdown-toggle" id="language-trigger"
+                    data-toggle="dropdown" aria-controls="language-popup" aria-expanded="false"
+                    aria-haspopup="true" title="Choose language">
+              <span class="glyphicon glyphicon-globe" aria-hidden="true"></span> English <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right" id="language-popup" aria-labelledby="language-trigger">
+              <li class="dropdown-header">Choose language</li>
+              <li class="active"><a href="bootstrap-blog.html" lang="en" hreflang="en" aria-current="page">English</a></li>
+              <li><a href="bootstrap-blog-ar.html" lang="ar" hreflang="ar">العربية</a></li>
+            </ul>
+          </div>
+          <noscript><a class="nav-tool" href="bootstrap-blog-ar.html" lang="ar">العربية</a></noscript>
+        </div>
+
+        <nav class="collapse navbar-collapse" id="navigation" aria-label="Primary">
+          <ul class="nav navbar-nav">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="dropdown active">
+              <a href="blog.html" class="dropdown-toggle" id="blog-menu" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Blog <span class="caret"></span>
+              </a>
+              <ul class="dropdown-menu post-menu" aria-labelledby="blog-menu">
+                <li class="active"><a href="bootstrap-blog.html" aria-current="page">Why did I switch to Bootstrap 3 in my website?</a></li>
+                <li><a href="blog.html">Welcome to My Blog</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" id="main">
+      <header class="blog-header">
+        <h1 class="blog-title">Zyad’s Blog</h1>
+        <p class="lead blog-description">Doing bunch of different things in this space</p>
+      </header>
+
+      <div class="row">
+        <div class="col-sm-8 blog-main">
+          <article id="bootstrap">
+            <header>
+              <img class="post-logo" src="bootstrap3.png" width="76" height="76" alt="">
+              <h2 class="blog-post-title">Why did I switch to <span class="text-nowrap">Bootstrap 3</span> in my website?</h2>
+              <p class="blog-post-meta"><time datetime="2026-12-15">December 15, 2026</time> by <a href="index.html#about" rel="author">Zyad Mohamed</a></p>
+            </header>
+            <p>When you first landed on my site, you might’ve wondered, “Why does this website look a bit old?”</p>
+            <p>The answer’s pretty simple. I used Bootstrap 3.</p>
+            <hr>
+            <p>Bootstrap 3 takes a mobile-first approach. You start with a small screen and adjust the layout as the screen gets wider. It uses flat design and gives you ready-made buttons, menus and form fields that all look like they belong together. That saves you some time building the front end.</p>
+
+            <figure>
+              <a href="bootstrap(picture1-design).png">
+                <img class="img-responsive" src="bootstrap(picture1-design).png" width="1901" height="907"
+                     alt="Bootstrap 3 theme example showing the navigation bar and different button styles and sizes">
+              </a>
+            </figure>
+
+            <h3>Okay, but why version 3?</h3>
+            <p>Honestly, I just like how it looks. Take a look at the blue button that says “Primary” in the screenshot. Change that to “Projects” and stick a folder icon next to it. That’s pretty much the button on my <a href="index.html#home">homepage</a>.</p>
+            <p>Sure, I could make a similar button with a newer version. But if I want the Bootstrap 3 look in the first place, why would I use another version and spend my time tweaking it until it looks like Bootstrap 3?</p>
+            <p>Take this blog, for example. When I wrote <a href="blog.html">my first post</a>, you could just click “Blog” and you’d be there. Now that you’re reading the second one, you need a way to pick which post to read. All I did was swap that link for one of Bootstrap’s dropdown menus.</p>
+            <p>Btw, I wrote in my first post that I had no idea what I’d end up writing about here. I didn’t expect my second post to be about how the site looks!</p>
+          </article>
+          <div class="well text-center construction-notice">
+            <p>This page still needs work, wait for it!</p>
+            <img class="img-responsive center-block" src="assets/blog/image.gif" alt="" width="400" height="125" loading="lazy">
+          </div>
+        </div>
+
+        <aside class="col-sm-3 col-sm-offset-1 blog-sidebar">
+          <section class="sidebar-module sidebar-module-inset">
+            <h2>About</h2>
+            <p>I’m Zyad Mohamed, a developer from Alexandria, Egypt. I build web apps and I’m interested in free and open-source software.</p>
+          </section>
+
+          <nav class="sidebar-module" aria-label="Posts">
+            <h2>Posts</h2>
+            <ul class="list-unstyled">
+              <li><a href="bootstrap-blog.html" aria-current="page">Why did I switch to Bootstrap 3 in my website?</a></li>
+              <li><a href="blog.html">Welcome to My Blog</a></li>
+            </ul>
+          </nav>
+
+          <section class="sidebar-module">
+            <h2>Elsewhere</h2>
+            <ul class="list-unstyled">
+              <li><a href="https://github.com/fut0r">GitHub</a></li>
+              <li><a href="https://x.com/fut0r">X</a></li>
+              <li><a href="https://codeberg.org/fut0r">Codeberg</a></li>
+              <li><a href="https://dev.to/fut0r">Dev.to</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <p class="contact-note">
+          <span class="glyphicon glyphicon-envelope" aria-hidden="true"></span> <a href="mailto:fut0r@ornyx.org">Feel free to contact me. I'll get back to you ASAP.</a>
+        </p>
+        <div class="row">
+          <section class="col-sm-4">
+            <h2>Who I am</h2>
+            <p>Zyad Mohamed<br>Alexandria, Egypt</p>
+          </section>
+
+          <section class="col-sm-3">
+            <h2>On this page</h2>
+            <ul class="list-unstyled">
+              <li><a href="index.html#projects">My projects</a></li>
+              <li><a href="index.html#approach">How I work</a></li>
+            </ul>
+          </section>
+
+          <section class="col-sm-5">
+            <h2>Find me</h2>
+            <ul class="list-unstyled social-links">
+              <li>
+                <a href="https://github.com/fut0r" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/icons/github.svg" width="18" height="18" alt="">GitHub
+                </a>
+              </li>
+              <li>
+                <a href="https://x.com/fut0r" target="_blank" rel="noopener noreferrer" title="X (Twitter)">
+                  <img src="assets/icons/x.svg" width="18" height="18" alt="">X
+                </a>
+              </li>
+              <li>
+                <a href="https://codeberg.org/fut0r" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/icons/codeberg.svg" width="18" height="18" alt="">Codeberg
+                </a>
+              </li>
+              <li>
+                <a href="https://dev.to/fut0r" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/icons/devto.svg" width="18" height="18" alt="">Dev.to
+                </a>
+              </li>
+            </ul>
+            <a href="mailto:fut0r@ornyx.org" dir="ltr">fut0r@ornyx.org</a>
+          </section>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Zyad Mohamed</span>
+          <a href="privacy.html">Privacy</a>
+          <a href="#main">Back to top <span class="glyphicon glyphicon-arrow-up" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/jquery/jquery.min.js"></script>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

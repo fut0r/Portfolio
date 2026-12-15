@@ -3,8 +3,9 @@ var fs = require('fs');
 var path = require('path');
 
 function copy(source, target) {
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.copyFileSync('node_modules/' + source, 'assets/' + target);
+  var destination = path.join('assets', target);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(path.join('node_modules', source), destination);
 }
 
 copy('bootstrap/LICENSE', 'bootstrap/LICENSE');

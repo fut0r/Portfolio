@@ -59,10 +59,9 @@
     var $meta = $('<div class="project-meta text-muted">');
 
     $link.attr('href', 'https://github.com/fut0r/' + encodeURIComponent(name));
-    $link.attr('aria-label', arabic ? 'افتح ' + name + ' على GitHub' : 'Open ' + name + ' on GitHub');
     $title.append($('<bdi>').text(name));
     $description.text(repo.description || messages.description);
-    $meta.append($('<span class="label label-default">').text(repo.language || messages.other));
+    $meta.append($('<span class="label label-default" dir="auto">').text(repo.language || messages.other));
 
     if (stars) {
       var label = stars + (arabic ? ' نجمة' : stars === 1 ? ' star' : ' stars');
@@ -101,7 +100,7 @@
 
   function showError() {
     $list.find('p').text(messages.error);
-    $('<a class="list-group-item source-link" href="https://github.com/fut0r/Portfolio">')
+    $('<a class="list-group-item source-link" href="https://github.com/fut0r/Portfolio" target="_blank" rel="noopener noreferrer">')
       .text(messages.source + ' ')
       .append('<span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>')
       .appendTo($list);

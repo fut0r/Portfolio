@@ -18,22 +18,25 @@
     }
   }
 
-  $nav.on('click', 'a', closeMenu);
+  $nav.on('click', 'a:not(.dropdown-toggle)', closeMenu);
   $languages.on('show.bs.dropdown', closeMenu);
   $languages.on('shown.bs.dropdown', function () {
     $(this).find('.active a').trigger('focus');
   });
   $(document).on('focusin', function (event) {
-    if ($languages.hasClass('open') && !$.contains($languages[0], event.target)) {
-      $('#language-trigger').dropdown('toggle');
-    }
+    $('.navbar .dropdown.open').each(function () {
+      if (!$.contains(this, event.target)) {
+        $(this).children('.dropdown-toggle').dropdown('toggle');
+      }
+    });
   });
 
-  $(document).on('keydown', function (event) {
-    if (event.which === 27 && $toggle.attr('aria-expanded') === 'true') {
-      closeMenu();
-      $toggle.trigger('focus');
-    }
+  $('.navbar').on('keydown', function (event) {
+    if (event.which !== 27 || $toggle.attr('aria-expanded') !== 'true') return;
+    if ($nav.find('.dropdown.open').length) return; // Let Bootstrap close the dropdown first.
+    event.stopPropagation();
+    closeMenu();
+    $toggle.trigger('focus');
   });
 
   var $name = $('.typed-name');

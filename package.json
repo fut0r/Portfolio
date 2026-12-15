@@ -2,10 +2,17 @@
   "name": "fut0r-portfolio",
   "private": true,
   "scripts": {
-    "postinstall": "node scripts/vendor.js"
+    "postinstall": "node scripts/vendor.js",
+    "post": "node scripts/new-post.js",
+    "build": "node scripts/blog.js",
+    "watch": "node scripts/blog.js --watch",
+    "test": "node --test scripts/blog.test.js"
   },
   "dependencies": {
     "bootstrap": "3.4.1",
     "jquery": "3.7.1"
+  },
+  "devDependencies": {
+    "cheerio": "1.2.0"
   }
 }

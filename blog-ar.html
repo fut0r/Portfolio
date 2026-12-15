@@ -42,11 +42,9 @@
     <link rel="manifest" href="site.webmanifest">
 
     <script src="theme.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;display=swap">
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="blog.css">
 
     <script type="application/ld+json">
       {
@@ -96,10 +94,10 @@
   <body>
     <a class="sr-only sr-only-focusable skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
-    <header class="navbar navbar-inverse navbar-static-top" aria-label="ترويسة الموقع">
+    <header class="navbar navbar-static-top blog-masthead" aria-label="ترويسة الموقع">
       <div class="container">
         <div class="navbar-header">
-          <a class="navbar-brand" href="arabic.html#home" lang="en" dir="ltr">fut0r</a>
+          <a class="navbar-brand visible-xs" href="arabic.html#home" lang="en" dir="ltr">fut0r</a>
           <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                   data-target="#navigation" aria-controls="navigation" aria-expanded="false">
             <span class="sr-only">عرض قائمة التنقل</span>
@@ -135,54 +133,80 @@
             <li><a href="arabic.html#about">نبذة</a></li>
             <li><a href="arabic.html#projects">المشاريع</a></li>
             <li><a href="#contact">تواصل</a></li>
-            <li class="active"><a href="blog-ar.html" aria-current="page">المدونة</a></li>
+            <li class="dropdown active">
+              <a href="blog-ar.html" class="dropdown-toggle" id="blog-menu" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                المدونة <span class="caret"></span>
+              </a>
+              <ul class="dropdown-menu post-menu" aria-labelledby="blog-menu">
+                <li><a href="bootstrap-blog-ar.html">لماذا اتجهت لاستخدام Bootstrap 3؟</a></li>
+                <li class="active"><a href="blog-ar.html" aria-current="page">مرحبًا بكم في مدونتي</a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main class="container subpage" id="main">
+    <main class="container" id="main">
+      <header class="blog-header">
+        <h1 class="blog-title">مدوّنة زياد محمد</h1>
+        <p class="lead blog-description">أعمل على أشياء مختلفة في هذه المساحة</p>
+      </header>
+
       <div class="row">
-        <nav class="col-md-4 contents" aria-label="المقالات">
-          <div class="panel panel-default">
-            <div class="panel-heading">
-              <h2 class="panel-title">
-                <span class="glyphicon glyphicon-list" aria-hidden="true"></span> المقالات
-              </h2>
-            </div>
-            <div class="list-group">
-              <a class="list-group-item" href="#welcome">مرحبًا بكم في مدونتي</a>
-            </div>
-          </div>
-        </nav>
-        <div class="col-md-8">
+        <div class="col-sm-8 blog-main">
           <article id="welcome">
             <header>
-              <h1>مرحبًا بكم في مدونتي</h1>
-              <p class="byline text-muted">
-                <span class="glyphicon glyphicon-user" aria-hidden="true"></span> زياد محمد &nbsp; <span class="glyphicon glyphicon-book" aria-hidden="true"></span> المدونة
-              </p>
+              <h2 class="blog-post-title">مرحبًا بكم في مدونتي</h2>
+              <p class="blog-post-meta">بقلم <a href="arabic.html#about" rel="author">زياد محمد</a></p>
             </header>
+            <p>أهلًا بكم في المدونة!</p>
+            <p>أنا زياد محمد، مطوّر من الإسكندرية، مصر، ومهتم بالمشاريع مفتوحة المصدر والبرمجيات الحرة التي لها قيمة فعلية وتؤدي الغرض منها.</p>
+            <hr>
+            <p>لا أعرف حتى الآن ما الفائدة التي ستكون لهذه المساحة. قد أستخدمها للإعلان عن المشاريع التي أنشأتها، أو لمشاركة بعض النصائح، أو ربما للكتابة عمّا أفعله خلال يومي.</p>
             <figure>
               <picture>
-                <source type="image/webp" sizes="(max-width: 991px) 95vw, 750px"
+                <source type="image/webp" sizes="(max-width: 767px) 95vw, (max-width: 991px) 470px, 617px"
                         srcset="assets/blog/typewriter-540.webp 540w, assets/blog/typewriter-976.webp 976w">
-                <img class="img-responsive img-thumbnail" src="assets/blog/typewriter.jpg"
+                <img class="img-responsive" src="assets/blog/typewriter.jpg"
                      width="976" height="697" alt="شخص يكتب على آلة كاتبة">
               </picture>
               <figcaption><a href="https://www.rawpixel.com/image/12240004">Rawpixel</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption>
             </figure>
-            <p>أهلًا بكم في المدونة!</p>
-            <p>أنا زياد محمد، مطوّر من الإسكندرية، مصر، ومهتم بالمشاريع مفتوحة المصدر والبرمجيات الحرة التي لها قيمة فعلية وتؤدي الغرض منها.</p>
-            <p>لا أعرف حتى الآن ما الفائدة التي ستكون لهذه المساحة. قد أستخدمها للإعلان عن المشاريع التي أنشأتها، أو لمشاركة بعض النصائح، أو ربما للكتابة عمّا أفعله خلال يومي.</p>
             <p>إذا كان لديك أي استفسار أو سؤال، أو أردت المساهمة في أحد المشاريع، فلا تتردد في التواصل معي عبر البريد الإلكتروني: <a href="mailto:fut0r@ornyx.org" dir="ltr">fut0r@ornyx.org</a></p>
             <p>شكرًا لزيارتكم للمدونة ولموقعي الإلكتروني.</p>
           </article>
-          <aside class="well text-center construction-notice">
+          <div class="well text-center construction-notice">
             <p>ما زالت هذه الصفحة بحاجة إلى بعض العمل، فترقّبوا التحديث!</p>
             <img class="img-responsive center-block" src="assets/blog/image.gif" alt="" width="400" height="125" loading="lazy">
-          </aside>
+          </div>
         </div>
+
+        <aside class="col-sm-3 col-sm-offset-1 blog-sidebar">
+          <section class="sidebar-module sidebar-module-inset">
+            <h2>عنّي</h2>
+            <p>أنا زياد محمد، مطوّر من الإسكندرية، مصر. أعمل على تطبيقات الويب وأهتم بالبرمجيات الحرّة والمشاريع مفتوحة المصدر.</p>
+          </section>
+
+          <nav class="sidebar-module" aria-label="التدوينات">
+            <h2>التدوينات</h2>
+            <ul class="list-unstyled">
+              <li><a href="bootstrap-blog-ar.html">لماذا اتجهت لاستخدام Bootstrap 3؟</a></li>
+              <li><a href="blog-ar.html" aria-current="page">مرحبًا بكم في مدونتي</a></li>
+            </ul>
+          </nav>
+
+          <section class="sidebar-module">
+            <h2>تجدني أيضًا على</h2>
+            <ul class="list-unstyled">
+              <li><a href="https://github.com/fut0r">GitHub</a></li>
+              <li><a href="https://x.com/fut0r">X</a></li>
+              <li><a href="https://codeberg.org/fut0r">Codeberg</a></li>
+              <li><a href="https://dev.to/fut0r">Dev.to</a></li>
+            </ul>
+          </section>
+        </aside>
       </div>
     </main>
 

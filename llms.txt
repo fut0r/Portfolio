@@ -8,6 +8,8 @@
 - [Public repositories](https://github.com/fut0r?tab=repositories): Current project information.
 
 ## Writing
+- [Why did I switch to Bootstrap 3 in my website?](https://fut0r.arabdev.site/bootstrap-blog.html)
+- [لماذا اتجهت لاستخدام Bootstrap 3؟](https://fut0r.arabdev.site/bootstrap-blog-ar.html)
 - [Welcome to My Blog](https://fut0r.arabdev.site/blog.html)
 - [مرحبًا بكم في مدونتي](https://fut0r.arabdev.site/blog-ar.html)
 

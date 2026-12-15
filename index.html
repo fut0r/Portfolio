@@ -134,7 +134,16 @@
             <li><a href="#about">About</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a href="blog.html">Blog</a></li>
+            <li class="dropdown">
+              <a href="blog.html" class="dropdown-toggle" id="blog-menu" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Blog <span class="caret"></span>
+              </a>
+              <ul class="dropdown-menu post-menu" aria-labelledby="blog-menu">
+                <li><a href="bootstrap-blog.html">Why did I switch to Bootstrap 3 in my website?</a></li>
+                <li><a href="blog.html">Welcome to My Blog</a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
       </div>
@@ -208,17 +217,27 @@
               <p>I try to keep the projects and repositories I work on as good and as simple as possible. No project is free of flaws, and I often ask myself these questions: Can others understand the purpose and direction of the project? Does anyone actually use it?</p>
             </section>
 
-            <section class="journal">
+            <section class="journal" id="blog">
               <h2 class="page-header">
                 <span class="glyphicon glyphicon-book" aria-hidden="true"></span> Blog
               </h2>
               <h3>
+                <a href="bootstrap-blog.html" class="journal-link">
+                  <span class="img-thumbnail">
+                    <img class="post-logo" src="bootstrap3.png" width="73" height="73" alt="" loading="lazy">
+                  </span>
+                  <span>Why did I switch to Bootstrap 3 in my website?</span>
+                  <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                </a>
+              </h3>
+              <h3>
                 <a href="blog.html" class="journal-link">
-                  <picture>
+                  <picture class="img-thumbnail">
                     <source type="image/webp" srcset="assets/blog/typewriter-540.webp">
-                    <img class="img-thumbnail" src="assets/blog/typewriter.jpg" width="112" height="80" alt="" loading="lazy">
+                    <img src="assets/blog/typewriter.jpg" width="102" height="73" alt="" loading="lazy">
                   </picture>
-                  Welcome to My Blog <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                  <span>Welcome to My Blog</span>
+                  <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
                 </a>
               </h3>
             </section>
