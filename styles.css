@@ -75,8 +75,35 @@ body:lang(ar), a:lang(ar), button:lang(ar), p:lang(ar) {
 
 /* Introduction */
 .intro {
+  position: relative;
   margin: 0;
   border-bottom: 1px solid #ddd;
+}
+
+.intro .container { position: relative; z-index: 1; }
+
+.intro:before,
+.intro:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+}
+
+/* Keep the peak beside the portrait and fade only the scenery. */
+.intro:before {
+  background: url("andrew-svk-150fZ07GQqs-unsplash.jpg") no-repeat left 27%;
+  background-size: 145% auto;
+}
+
+.intro:after {
+  background: linear-gradient(to right, #eee 12%, rgba(238, 238, 238, .85) 18%, rgba(238, 238, 238, 0) 42%);
+}
+
+[data-theme="dark"] .intro:after {
+  background: linear-gradient(to right, #282b2e 12%, rgba(40, 43, 46, .85) 18%, rgba(40, 43, 46, 0) 42%);
 }
 
 .portrait img {
@@ -230,10 +257,19 @@ figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
   .intro .row { display: flex; flex-direction: row-reverse; align-items: center; }
   .portrait { float: right; }
   [dir="rtl"] .portrait { float: left; }
+  [dir="rtl"] .intro:before, [dir="rtl"] .intro:after {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+  }
   [dir="rtl"] .navbar-header, [dir="rtl"] .navbar-nav, [dir="rtl"] .navbar-nav > li,
   [dir="rtl"] .site-footer section { float: right; }
   [dir="rtl"] .navbar > .container .navbar-brand { margin: 0 -15px 0 0; }
   [dir="rtl"] .navbar-right { float: left !important; margin: 0 0 0 -15px; }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .intro:before { background-size: 162% auto; }
 }
 
 @media (min-width: 992px) {
@@ -264,6 +300,9 @@ figcaption { padding-top: 4px; text-align: right; font-size: 13px; }
   [dir="rtl"] .tools { right: auto; left: 70px; }
   .nav-tool { padding: 15px 10px; }
   .intro { text-align: center; }
+  .intro:before, .intro:after { width: 100%; height: 188px; }
+  .intro:after { background: linear-gradient(to bottom, rgba(238, 238, 238, 0) 52%, #eee); }
+  [data-theme="dark"] .intro:after { background: linear-gradient(to bottom, rgba(40, 43, 46, 0) 52%, #282b2e); }
   .portrait img { width: 142px; margin-bottom: 16px; }
   .intro h1 { font-size: 9vw; }
   .intro .location { margin-bottom: 13px; font-size: 15px; }
